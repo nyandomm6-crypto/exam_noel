@@ -6,6 +6,7 @@ namespace Bungalows\Controller;
 
 use Bungalows\Base;
 use Bungalows\DemandeValidator;
+use Bungalows\Disponibilite;
 use Bungalows\Models\Reservation;
 use PDO;
 
@@ -52,6 +53,15 @@ class ReservationController
         }
 
         $erreurs = (new DemandeValidator())->erreurs($saisie, $capacite, $jour);
+
+        // R2 : on verifie la dispo seulement si la demande est deja valide
+        if ($erreurs === [] && $idBungalow !== false && $idBungalow > 0) {
+            $disponible = Disponibilite::estLibre($this->db, (int) $idBungalow, $saisie['arrivee'], $saisie['depart']);
+            if (!$disponible) {
+                $erreurs[] = 'Le bungalow n\'est pas disponible pour cette période.';
+            }
+        }
+
         $extra = ['saisie' => $saisie, 'jour' => $jour];
 
         if ($erreurs === []) {
