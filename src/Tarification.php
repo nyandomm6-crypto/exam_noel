@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use DateTimeImmutable;
+use InvalidArgumentException;
 use PDO;
+
 
 final class Tarification
 {
@@ -103,5 +106,19 @@ final class Tarification
         }
 
         return $longueDuree;
+    }
+
+     public static function prixNuit(int $prixBase, string $nuit): int
+    {
+        if ($prixBase < 0) {
+            throw new InvalidArgumentException('Le prix de base ne peut pas être négatif.');
+        }
+
+        $date = self::dateNuit($nuit);
+        $coefficientSaison = self::coefficientSaison($date);
+        $jourSemaine = (int) $date->format('N');
+        $coefficientWeekEnd = $jourSemaine === 5 || $jourSemaine === 6 ? 120 : 100;
+
+        return intdiv(($prixBase * $coefficientSaison * $coefficientWeekEnd) + 5000, 10000);
     }
 }
