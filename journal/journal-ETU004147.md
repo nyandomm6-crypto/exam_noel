@@ -26,8 +26,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N°  | Date et heure | Niveau | Tâche réalisée       | Hash du commit                           | Jeu d'essai vérifié                                 | Remarque |
 | --- | ------------- | ------ | -------------------- | ---------------------------------------- | --------------------------------------------------- | -------- |
-| 0   | 18/12 12h00   | 0      | configuration flight | 88d75cf096abf2824a97fc89994d76a3eb8efb29 | appelle methode index qui return en json via /devis |          |
-| 1   | 18/12 12h19   | 1      | Validation R1, R3 et R4 sur POST /devis | b0bcf18fc9fa77f4040ce0bcf398766b48f3f95c | dates invalides ou passées, départ incorrect, limite de 30 nuits, adulte et capacité | |
+| 0   | 18/12 12h00   | 0      | configuration flight | 88d75cf | appelle methode index qui return en json via /devis |          |
+| 1   | 18/12 12h19   | 1      | Validation R1, R3 et R4 sur POST /devis | b0bcf18 | dates invalides ou passées, départ incorrect, limite de 30 nuits, adulte et capacité | |
+| 2   | 18/12 14h19   | 2      | `Tarification::prixNuit` (R5/R6) | cef5f03 | bornes saisonnières, nuits du vendredi/samedi et arrondi à l'ariary | |
+| 3   | 18/12 14h20   | 2      | `Tarification::detailNuits` | 0ff8487 | du 4 au 7 février 2027 : 3 nuits, détail correct et sous-total de 612 000 Ar | |
+| 4   | 18/12 14h21   | 2      | `Tarification::dateNuit` | 500a1a8 | date réelle acceptée, 30 février refusé | |
+| 5   | 18/12 14h22   | 2      | `Tarification::coefficientSaison` | 3991ad1 | vérification des bornes de chaque saison (R5) | |
 
   
 
@@ -59,7 +63,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 |---|---|---|
 
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | b0bcf18|
 
 | 2 | `niveau-2` | |
 
