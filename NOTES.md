@@ -1,8 +1,8 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
-
+**Binôme :** RAPANOELA Ny Antema Zo Mitia(A) et  Raherinjato ny Ando Linah ANDRIAMAROSOA
+(B)
+**Groupe / classe :** B et A / S5-P18
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
