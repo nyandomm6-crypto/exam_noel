@@ -77,12 +77,42 @@ class ReservationController
             }
 
             $devis = Tarification::detailNuits($prixBase, $saisie['arrivee'], $saisie['depart']);
+            $contientHauteSaison = Tarification::contientHauteSaison($devis['nuits']);
+            $remiseLongueDuree = Tarification::remiseLongueDuree($devis['sousTotal'], $devis['nbNuits']);
+            $remiseFidelite = Tarification::remiseFidelite(
+                $this->db,
+                $saisie['email'],
+                $jour,
+                $devis['sousTotal'],
+                $contientHauteSaison
+            );
+            $remise = Tarification::choisirRemise($remiseLongueDuree, $remiseFidelite);
+            $net = $devis['sousTotal'] - $remise['montant'];
+            $taxe = Tarification::taxeSejour((int) $saisie['adultes'], $devis['nbNuits']);
+            $total = $net + $taxe;
+            $acompte = Tarification::calculerAcompte($net, $saisie['arrivee'], $jour);
+
+            $nomRemise = match ($remise['type']) {
+                'longue duree' => 'longue durée',
+                'fidelite' => 'fidélité',
+                default => 'aucune',
+            };
+            $pourcentageRemise = (int) $remise['pourcentage'];
+            $libelleRemise = $pourcentageRemise > 0
+                ? 'Remise ' . $nomRemise . ' (' . $pourcentageRemise . ' %)'
+                : 'Remise (aucune, 0 %)';
+
             $extra['message'] = ['type' => 'ok', 'texte' => 'Demande acceptable'];
             $extra['resultat'] = [
                 'erreurs' => [],
                 'lignes' => [
                     ['Nombre de nuits', $devis['nbNuits'] . ' nuits'],
                     ['Sous-total', $devis['sousTotal']],
+                    [$libelleRemise, -$remise['montant']],
+                    ['Net', $net],
+                    ['Taxe de séjour (payable sur place)', $taxe],
+                    ['Total (net + taxe)', $total],
+                    ['Acompte à verser en ligne', $acompte],
                 ],
                 'detail' => $devis['detail'],
             ];
