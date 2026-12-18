@@ -6,3 +6,4 @@ use Bungalows\Controller\ReservationController;
 
 
 Flight::route('GET /devis', [ReservationController::class, 'index']);
+Flight::route('POST /devis', [ReservationController::class, 'devis']);
