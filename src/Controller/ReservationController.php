@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\DemandeValidator;
 use Bungalows\Disponibilite;
 use Bungalows\Models\Reservation;
+use Bungalows\Tarification;
 use PDO;
 
 class ReservationController
@@ -43,19 +44,25 @@ class ReservationController
 
         $idBungalow = filter_var($saisie['id_bungalow'], FILTER_VALIDATE_INT);
         $capacite = null;
+        $prixBase = null;
         if ($idBungalow !== false && $idBungalow > 0) {
-            $requete = $this->db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+            $requete = $this->db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = :id');
             $requete->execute(['id' => $idBungalow]);
             $bungalow = $requete->fetch(PDO::FETCH_ASSOC);
             if ($bungalow !== false) {
                 $capacite = (int) $bungalow['capacite'];
+                $prixBase = (int) $bungalow['prix_base'];
             }
         }
 
         $erreurs = (new DemandeValidator())->erreurs($saisie, $capacite, $jour);
 
-        // R2 : on verifie la dispo seulement si la demande est deja valide
-        if ($erreurs === [] && $idBungalow !== false && $idBungalow > 0) {
+        if ($erreurs === []) {
+            $erreurSejourMinimal = Tarification::erreurSejourMinimal($saisie['arrivee'], $saisie['depart']);
+            if ($erreurSejourMinimal !== null) {
+                $erreurs[] = $erreurSejourMinimal;
+            }
+
             $disponible = Disponibilite::estLibre($this->db, (int) $idBungalow, $saisie['arrivee'], $saisie['depart']);
             if (!$disponible) {
                 $erreurs[] = 'Le bungalow n\'est pas disponible pour cette période.';
@@ -65,7 +72,20 @@ class ReservationController
         $extra = ['saisie' => $saisie, 'jour' => $jour];
 
         if ($erreurs === []) {
+            if ($prixBase === null) {
+                throw new \LogicException('Le bungalow accepté doit avoir un prix de base.');
+            }
+
+            $devis = Tarification::detailNuits($prixBase, $saisie['arrivee'], $saisie['depart']);
             $extra['message'] = ['type' => 'ok', 'texte' => 'Demande acceptable'];
+            $extra['resultat'] = [
+                'erreurs' => [],
+                'lignes' => [
+                    ['Nombre de nuits', $devis['nbNuits'] . ' nuits'],
+                    ['Sous-total', $devis['sousTotal']],
+                ],
+                'detail' => $devis['detail'],
+            ];
         } else {
             $extra['resultat'] = ['erreurs' => $erreurs];
         }

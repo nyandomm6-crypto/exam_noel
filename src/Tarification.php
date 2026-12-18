@@ -196,4 +196,19 @@ final class Tarification
 
         return 100;
     }
+
+        public static function contientHauteSaison(array $nuits): bool
+    {
+        foreach ($nuits as $nuit) {
+            if (!\is_string($nuit)) {
+                throw new InvalidArgumentException('Chaque nuit doit être une date au format AAAA-MM-JJ.');
+            }
+
+            if (self::coefficientSaison(self::dateNuit($nuit)) === 150) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
