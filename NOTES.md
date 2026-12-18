@@ -5,11 +5,11 @@
 **Groupe / classe :** B et A / S5-P18
 ## Répartition du travail
 
-| Niveau | Personne A | Personne B |
+| Niveau | Personne A — Raherinjato ny Ando Linah ANDRIAMAROSOA | Personne B — RAPANOELA Ny Antema Zo Mitia |
 |---|---|---|
-| 1 | validation critere R1,R3,R4| validation R2|
-| 2 | Saisons, week-end et sejour minimal (R5 à R7) | Remises, taxe et acompte (R8 à R12) |
-| 3 | | |
+| 1 | **R1, R3, R4 — validation de la demande :** vérifier que les deux dates sont réelles et au format AAAA-MM-JJ, que l'arrivée n'est pas passée et que le départ est après l'arrivée ; limiter le séjour à 30 nuits ; exiger au moins un adulte ; vérifier `adultes + ceil(enfants / 2) <= capacité`. Si une date est invalide, afficher seulement ce refus. | **R2 — disponibilité :** vérifier les chevauchements avec les réservations `CONFIRMEE` et les fermetures, par une seule requête SQL paramétrée ; accepter une arrivée le jour d'un départ ; prévoir l'exclusion d'une réservation donnée. |
+| 2 | **A — R5–R7, prix des nuits et durée minimale :** implémenter `Tarification::prixNuit(int $prixBase, string $nuit): int`, `Tarification::detailNuits(int $prixBase, string $arrivee, string $depart): array`, `Tarification::contientHauteSaison(array $nuits): bool` et `Tarification::erreurSejourMinimal(string $arrivee, string $depart): ?string`. Le détail retourne `detail` (`[[date, prix], ...]`), `nuits`, `nbNuits` et `sousTotal`. R5 : saisons 150 % (15 juil.–15 sept. et 15 déc.–5 janv.), 120 % (1 mai–14 juil. et 16 sept.–30 nov.), 100 % sinon. R6 : +20 % vendredi/samedi, coefficients multipliés, arrondi à l'ariary. R7 : minimum 5 nuits du 24 déc. au 1 janv., sinon 3 en haute saison, sinon 1. | **B — R8–R12, remises, taxe et acompte :** consommer `detail`, `nuits`, `nbNuits` et `sousTotal` produits par A. Méthodes prévues : `remiseLongueDuree($sousTotal, $nbNuits)`, `nbSejoursTermines($db, $email, $jour)` et `remiseFidelite($db, $email, $jour, $sousTotal, $contientHauteSaison)`, puis calculer taxe et acompte. R8 : 10 % dès 7 nuits, 15 % dès 14. R9 : 5 % dès 2 séjours terminés, 8 % dès 5 ; e-mail normalisé, fidélité exclue en haute saison. R10 : remises non cumulables, plus forte retenue, durée en cas d'égalité. R11 : 2 000 Ar/adulte/nuit sur 7 nuits maximum, enfants exonérés, taxe non remisée. R12 : acompte de 30 % du net arrondi au millier supérieur, plafonné au net ; net entier si arrivée dans moins de 7 jours. |
+| 3 | **R13–R14 — annulation :** calculer la pénalité sur le net : 0 % à partir de 14 jours (28 en haute saison), 30 % de 7 à 13 jours (14 à 27), 70 % de 2 à 6 jours (4 à 13), sinon 100 %. Arrondir la pénalité ; calculer remboursement et reste dû. La haute saison dépend uniquement de la nuit d'arrivée. Effectuer une annulation logique et refuser une réservation inconnue, déjà annulée ou terminée. | **R9, R15 — réservation sûre :** réutiliser les contrôles et le devis, enregistrer net, taxe et acompte comme montant versé ; effectuer le contrôle de disponibilité et l'insertion dans une transaction commencée par `BEGIN IMMEDIATE`, puis toujours faire `COMMIT` ou `ROLLBACK`. Ajouter une preuve de concurrence montrant que deux demandes simultanées ne peuvent pas réserver le même bungalow. |
 
 ## Architecture choisie
 
@@ -24,7 +24,7 @@ Classes/fichiers dans `src/` et leur role :
 - `src/Disponibilite.php` (`Disponibilite`) : regarde si le bungalow est libre ou pas (R2). J'utilise une seule requete SQL qui compte les conflits.
 - `src/DemandeValidator.php` (`DemandeValidator`) : verifie la demande (dates, adultes, capacite, duree) et renvoie les erreurs.
 - `src/Tarification.php` (`Tarification`) : pour calculer le devis (niveau 2). On s'est mis d'accord avec A sur les methodes :
-  - A fait (R5-R7) : `prixNuit($prixBase, $nuit)`, `detailNuits($prixBase, $arrivee, $depart)` (ca donne `detail`, `nuits`, `nbNuits`, `sousTotal`), `contientHauteSaison($nuits)`, `erreurSejourMinimal($arrivee, $depart)`.
+  - A fait (R5-R7) : `prixNuit(int $prixBase, string $nuit): int`, `detailNuits(int $prixBase, string $arrivee, string $depart): array` (forme : `['detail' => [[date, prix], ...], 'nuits' => [date, ...], 'nbNuits' => int, 'sousTotal' => int]`), `contientHauteSaison(array $nuits): bool`, `erreurSejourMinimal(string $arrivee, string $depart): ?string`.
   - moi (B) je fais (R8-R12) : `remiseLongueDuree($sousTotal, $nbNuits)`, `nbSejoursTermines($db, $email, $jour)`, `remiseFidelite($db, $email, $jour, $sousTotal, $contientHauteSaison)`, puis la taxe et l'acompte.
 
 ## Cas limites repérés (au moins 5)
