@@ -147,4 +147,14 @@ final class Tarification
         ];
     }
 
+        private static function dateNuit(string $nuit): DateTimeImmutable
+    {
+        $date = Dates::lire($nuit);
+        if ($date === null) {
+            throw new InvalidArgumentException('La date doit être une vraie date au format AAAA-MM-JJ.');
+        }
+
+        return $date;
+    }
+
 }
