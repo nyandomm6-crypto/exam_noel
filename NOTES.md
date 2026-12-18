@@ -26,6 +26,11 @@ Classes/fichiers dans `src/` et leur role :
 - `src/Tarification.php` (`Tarification`) : pour calculer le devis (niveau 2). On s'est mis d'accord avec A sur les methodes :
   - A fait (R5-R7) : `prixNuit(int $prixBase, string $nuit): int`, `detailNuits(int $prixBase, string $arrivee, string $depart): array` (forme : `['detail' => [[date, prix], ...], 'nuits' => [date, ...], 'nbNuits' => int, 'sousTotal' => int]`), `contientHauteSaison(array $nuits): bool`, `erreurSejourMinimal(string $arrivee, string $depart): ?string`.
   - moi (B) je fais (R8-R12) : `remiseLongueDuree($sousTotal, $nbNuits)`, `nbSejoursTermines($db, $email, $jour)`, `remiseFidelite($db, $email, $jour, $sousTotal, $contientHauteSaison)`, `taxeSejour(int $adultes, int $nbNuits): int` et `calculerAcompte(int $net, string $arrivee, string $jour): int`.
+- `src/Annulation.php` (`Annulation`) : calcule la penalite, le remboursement et le reste du. Fait l'annulation logique (statut ANNULEE, pas de DELETE).
+- `src/ReservationService.php` (`ReservationService`) : refait les controles et le devis. Fait la reservation sure avec `BEGIN IMMEDIATE`, `COMMIT` et `ROLLBACK`.
+- `concurrence.php` (racine) : montre la double reservation sans verrou, puis le refus de la 2e demande avec `BEGIN IMMEDIATE`.
+- `public/index.php` : demarre Flight, definit `page()` et `jourDuFormulaire()`.
+- `app/views/accueil.php` : formulaire, devis, bouton reserver, bouton annuler et liste des reservations.
 
 ## Cas limites repérés (au moins 5)
 
@@ -40,9 +45,15 @@ Classes/fichiers dans `src/` et leur role :
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+| Jours avant l'arrivée (hors haute saison) | Jours avant l'arrivée (haute saison) | Pénalité sur le net |
+|---:|---:|---:|
+| >= 14 | >= 28 | 0 % |
+| 7 à 13 | 14 à 27 | 30 % |
+| 2 à 6 | 4 à 13 | 70 % |
+| 0 ou 1 | 0 à 3 | 100 % |
+
+La haute saison est regardée seulement sur la nuit d'arrivée.
+Remboursement = versé − pénalité (minimum 0). Reste dû = pénalité − versé (minimum 0).
 
 ## Réponses aux questions
 
@@ -68,14 +79,7 @@ Exemple : Rakoto part du bungalow Ylang le 16 janvier au matin, Rasoa peut arriv
 
 4. La taxe est limitee aux 7 premieres nuits : 2 adultes x 7 nuits x 2 000 Ar = 28 000 Ar. Les enfants ne paient pas cette taxe.
 
-5. ## Table de décision de l'annulation
-
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---:|---:|
-| >= 14 jours / >= 28 jours | 0 % | 0 % |
-| 7 a 13 jours / 14 a 27 jours | 30 % | 30 % |
-| 2 a 6 jours / 4 a 13 jours | 70 % | 70 % |
-| sinon (< 2 jours / < 4 jours) | 100 % | 100 % |
+5. La table de décision de l'annulation est donnée plus haut (R13/R14). La pénalité est calculée sur le net, pas sur le montant versé. La haute saison dépend seulement de la nuit d'arrivée.
 
 6. Si on supprime la ligne avec DELETE, on perd des infos importantes.
 On perd l'historique de la reservation (on ne voit plus qu'elle a existe).
@@ -94,4 +98,8 @@ Quand A a COMMIT, B voit la reservation deja inseree, donc la dispo n'est plus l
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+Symptôme : une arrivée le 14 était refusée alors qu'un autre client partait le 14. Le devis disait « pas disponible ».
+Cause : la requête R2 utilisait `arrivee <= depart`. Le jour du départ comptait comme une nuit.
+Correction : j'ai mis `arrivee < depart` des deux côtés dans `Disponibilite.php`.
+Vérification : les 4 cas du tableau Q1 (10→14 avec 14→16 accepté, 10→14 avec 13→15 refusé).
+Leçon : le jour du départ n'est pas une nuit. Un `<=` passe les cas simples mais casse ce cas limite.
