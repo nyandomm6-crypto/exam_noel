@@ -29,6 +29,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 10 | 18/12 14h24 | 2 | Calcul de l'acompte (R12) | `8ec7dbb` | 8 jours : 1198800 -> 360000 ; 6 jours : net entier ; 7 jours : 360000 ; petit net plafonne | Calcul entier, date du jour passe en parametre |
 | 11 | 18/12 14h53 | 2 | Branchement du devis complet dans POST /devis | `c52c826` | Cas A-H du TP : montants attendus affiches | Remises, net, taxe, total et acompte affiches avec le detail nuit par nuit |
 | 12 | 18/12 15h02 | 2 | Reponses aux questions 3 et 4 dans NOTES | `89d2b58` | Exemples C, E et F du TP | C : remises non cumulables ; E : fidelite non applicable ; F : taxe plafonnee a 7 nuits |
+| 13 | 18/12 16h05 | 3 | Verification R9 cote reservation (pas de correction) |  | J'ai teste en local : CONFIRMEE + depart <= jour compte (depart==jour aussi), annule/futur ne compte pas, email majuscules/espaces OK | Pas de modif, nbSejoursTermines() etait deja bon (deja utilise dans devis/reservation) |
+| 14 | 18/12 16h20 | 3 | Ecriture de concurrence.php (preuve concurrence) |  | Sans verrou : 2 reservations inserees. Avec BEGIN IMMEDIATE : la 2e est refusee (database is locked), il reste 1 seule | 2 connexions sur le meme data/bungalows.sqlite, j'ai nettoye les donnees de test |
+| 15 | 18/12 16h35 | 3 | Tests niveau 3 qui me concernent (3.5) |  | 2e resa du meme sejour refusee ; apres annulation je peux recreer la meme resa ; sejour annule/futur ne compte pas pour R9 | Tests faits en local avec un script PHP |
 
 ## Relectures croisées
 
