@@ -36,7 +36,21 @@ Classes/fichiers dans `src/` et leur role :
 
 ## Réponses aux questions
 
-1. 
+1. Tableau des 4 cas :
+
+| Période 1 | Période 2 | Chevauchement ? |
+|---|---|---|
+| 10 → 14 janvier | 14 → 16 janvier | Non |
+| 10 → 14 janvier | 13 → 15 janvier | Oui (nuit du 13 en commun) |
+| 10 → 20 janvier | 12 → 13 janvier | Oui (nuit du 12 en commun) |
+| 10 → 12 janvier | 10 → 12 janvier | Oui (mêmes nuits) |
+
+Condition unique (2 comparaisons) :
+`arrivee_1 < depart_2` ET `arrivee_2 < depart_1`.
+
+Si c'est vrai, les deux sejours ont au moins une nuit en commun, donc ca se chevauche.
+On utilise `<` (pas `<=`) parce que le jour du depart n'est pas une nuit. C'est pour ca que "depart le jour J / arrivee le jour J" ne se chevauche pas (exemple 10->14 et 14->16).
+
 2. 
 
 ## Bogue le plus instructif
