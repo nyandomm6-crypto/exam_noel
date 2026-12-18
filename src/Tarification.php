@@ -115,4 +115,16 @@ final class Tarification
 
         return $adultes * 2000 * $nuitsTaxees;
     }
+
+
+    public static function calculerAcompte(int $net, string $arrivee, string $jour): int
+    {
+        if (Dates::ecartJours($jour, $arrivee) < 7) {
+            return $net;
+        }
+
+        $acompte = intdiv(($net * 30) + 99_999, 100_000) * 1000;
+
+        return min($acompte, $net);
+    }
 }
