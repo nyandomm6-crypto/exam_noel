@@ -34,6 +34,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5   | 18/12 14h22   | 2      | `Tarification::coefficientSaison` | 3991ad1 | vérification des bornes de chaque saison (R5) | |
 | 6   | 18/12 14h38   | 2      | `Tarification::contientHauteSaison` (R9) | 7e775c5 | vrai avec la nuit du 15 juillet, faux avec celles du 14 juillet et du 6 janvier | |
 | 7   | 18/12 14h39   | 2      | `Tarification::erreurSejourMinimal` (R7) | 7467a31 | Noël : 4 nuits refusées, 5 acceptées ; haute saison : 2 refusées, 3 acceptées ; basse saison : 1 nuit acceptée | |
+| 8   | 18/12 15h46   | 3      | `Annulation::calculerPenalite` (R13/R14) | ad8818c | seuils hors et en haute saison, taux de pénalité et arrondi à l'ariary | |
+| 9   | 18/12 15h47   | 3      | `Annulation::annuler` (R13) | 529df35 | annulation logique, remboursement et reste dû ; refus si inconnue, déjà annulée ou au départ | |
 
   
 
@@ -52,12 +54,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 |1107eb7 |R2 validee |ef04df0 |
 | 3 |ef04df0 | Cas Ylang 16->18 (arrivee = jour de depart) accepte| |
 | 4 |058ec04 | Test rapide local : Ylang 16->18 accepte, demande valide OK| |
-| 5 |6d5f18b | | |
-| 6 |5fc02c2 | | |
-| 7 |80bcdcf/63eaad5 | | |
+| 5 |6d5f18b | donnee testee| |
+| 6 |5fc02c2 | Remise de longue duree| |
+| 7 |80bcdcf/63eaad5 | Fidelite non applicable si une nuit est en haute saison (R9)| |
 | 8 |1caf6e7 | | |
 | 9 |26a74e3 | | |
 | 10 |8ec7dbb | | |
+| 11 |c52c826 | | |
+| 12 |89d2b58 | | |
 
 
   
