@@ -17,9 +17,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 12h23 | 1 | Tableau des chevauchements + reponse Q1 dans NOTES | `277a6bf` | Les 4 cas du tableau (10->14/14->16 non, les 3 autres oui) | Il faut utiliser `<` et pas `<=` sinon arrivee = depart est bloque |
+| 2 | 18/12 12h43 | 1 | Controle de disponibilite R2 (classe Disponibilite) | `1107eb7` | Cas R2 testes en local (chevauchement reservation + fermeture, arrivee=depart ok) | J'ai fait une seule requete SQL avec parametres lies, et j'ai prevu ignorerReservationId |
+| 3 | 18/12 12h50 | 1 | Reponse Q2 dans NOTES | `ef04df0` | Cas Ylang 16->18 (arrivee = jour de depart) accepte | Le depart n'est pas une nuit, donc le bungalow est libre le matin |
+| 4 | 18/12 12h50 | 1 | Branchement de la dispo dans POST /devis | `058ec04` | Test rapide local : Ylang 16->18 accepte, demande valide OK | Je verifie la dispo seulement si la demande est deja valide |
+| 5 | 18/12 13h01 | 1 | Tests des cas R2 sur le formulaire |  | Les 7 cas R2 du TP testes en local (date simulee 2026-12-18), tous bons | Les cas R1/R3/R4 c'est la part de A, on doit verifier ensemble |
 
 ## Relectures croisées
 
@@ -27,7 +29,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `b0bcf18` | Dans DemandeValidator, si la date du jour est invalide il utilise `date('Y-m-d')`. C'est pas bien parce que la date du jour doit rester un parametre (sinon les tests peuvent etre faux). |  |
 | 2 | | | |
 | 3 | | | |
 
