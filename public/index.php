@@ -26,6 +26,7 @@ function page(array $extra = []): void
         'saisie' => [],
         'resultat' => null,
         'message' => null,
+        'recherche' => ['id_bungalow' => 1, 'nuits' => 3, 'debut' => jourDuFormulaire()],
     ]);
 }
 

@@ -7,6 +7,7 @@ namespace Bungalows\Controller;
 use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Models\Reservation;
+use Bungalows\RechercheArrivee;
 use Bungalows\ReservationService;
 use DomainException;
 use InvalidArgumentException;
@@ -83,6 +84,44 @@ class ReservationController
         }
 
         \page($extra);
+    }
+
+    public function prochaineArrivee(): void
+    {
+        $donnees = \Flight::request()->data->getData();
+        $jour = \jourDuFormulaire();
+        $recherche = [
+            'id_bungalow' => trim((string) ($donnees['id_bungalow'] ?? '')),
+            'nuits' => trim((string) ($donnees['nuits'] ?? '')),
+            'debut' => trim((string) ($donnees['debut'] ?? '')),
+        ];
+
+        $id = filter_var($recherche['id_bungalow'], FILTER_VALIDATE_INT);
+        $nuits = filter_var($recherche['nuits'], FILTER_VALIDATE_INT);
+
+        try {
+            $date = RechercheArrivee::prochaineArriveeLibre(
+                $this->db,
+                $id === false ? 0 : $id,
+                $nuits === false ? 0 : $nuits,
+                $recherche['debut'],
+                $jour
+            );
+
+            $texte = $date === null
+                ? 'Aucune arrivée libre dans l\'horizon d\'un an.'
+                : 'Prochaine arrivée libre : ' . $date . ' pour ' . $nuits . ' nuits.';
+
+            \page([
+                'recherche' => $recherche,
+                'message' => ['type' => 'ok', 'texte' => $texte],
+            ]);
+        } catch (InvalidArgumentException $erreur) {
+            \page([
+                'recherche' => $recherche,
+                'message' => ['type' => 'erreur', 'texte' => $erreur->getMessage()],
+            ]);
+        }
     }
 
     public function annuler(string $id): void

@@ -39,6 +39,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 20 | 18/12 17h25 | 4 | Verification finale (journaux, status, push, tags) | `74f813f` | Checklist 4.6 passee en revue | Journal IA de A encore au modele, je ne le modifie pas |
 | 21 | 18/12 17h30 | 4 | Verification des pushes et des tags | `fee3002` | git status propre, origin/dev a jour, tags deja pousses | Navigation privee : depot public OK |
 | 22 | 18/12 17h35 | 4 | Fusion dev -> main et push | `fee3002` | main = dev apres fusion rapide | Le depot public affiche maintenant le travail livre |
+| 23 | 18/12 17h45 | 4 | Bonus A : prochaine arrivee libre |  | Ylang 3 nuits des 10/01 -> 16/01, Vanille apres fermeture -> 08/03, aucune sur 2 ans | Classe RechercheArrivee + route /prochaine-arrivee + formulaire |
+| 24 | 18/12 17h55 | 4 | Bonus B : declencheur SQL CHEVAUCHEMENT |  | Base memoire : 1er INSERT OK, 2e refuse avec CHEVAUCHEMENT | Reponse question bonus dans NOTES.md |
 
 ## Relectures croisées
 

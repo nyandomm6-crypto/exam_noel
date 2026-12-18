@@ -96,6 +96,27 @@ Avec `BEGIN IMMEDIATE`, la connexion A prend le verrou ecriture au debut.
 La connexion B doit attendre (ou echoue si base locked) tant que A n'a pas fait COMMIT ou ROLLBACK.
 Quand A a COMMIT, B voit la reservation deja inseree, donc la dispo n'est plus libre et B refuse.
 
+## Bonus
+
+### Bonus A — prochaine arrivée libre
+
+- `src/RechercheArrivee.php` : `prochaineArriveeLibre($db, $idBungalow, $nuits, $debutRecherche, $jour)`.
+- Elle teste chaque date sur un horizon de 365 jours avec `Disponibilite::estLibre`. Elle renvoie la 1re date libre, ou `null` si aucune.
+- Route `POST /prochaine-arrivee` et formulaire ajouté sur la page (bungalow, nuits, date de début, jour simulé).
+- Vérifié : Ylang 3 nuits dès 2027-01-10 → 2027-01-16 (10→14 et 14→16 pris) ; Vanille 3 nuits dès 2027-02-28 → 2027-03-08 (fermeture) ; aucune sur une fermeture de 2 ans ; début avant le jour refusé.
+
+### Bonus B — la base se défend elle-même
+
+- `bonus-declencheur.sql` : trigger `BEFORE INSERT` sur `reservation`. Refus `CHEVAUCHEMENT` si une autre réservation `CONFIRMEE` chevauche, avec `arrivee < depart` et `depart > arrivee`.
+- Vérifié sur une base en mémoire : 1er INSERT accepté (10→13), 2e refusé (12→15) avec `CHEVAUCHEMENT`.
+- Le trigger ne vérifie pas les fermetures : il protège contre les réservations qui se chevauchent, même écrites à la main.
+
+**Question bonus.** Le déclencheur rend-il `BEGIN IMMEDIATE` inutile ?
+
+Non. Le trigger agit seulement au moment de l'INSERT. Sans verrou, deux clients peuvent vérifier la disponibilité en même temps et la croire libre ; le 2e INSERT est alors refusé par la base, avec une erreur SQL brute au lieu d'un refus propre.
+`BEGIN IMMEDIATE` prend le verrou avant la vérification : le 2e client attend ou échoue (database locked), et l'application peut refuser avec `ROLLBACK` et un message clair.
+Les deux se complètent : le trigger protège même les INSERT écrits hors de l'application ; `BEGIN IMMEDIATE` garde le devis et la réservation cohérents sous concurrence.
+
 ## Bogue le plus instructif
 
 Symptôme : une arrivée le 14 était refusée alors qu'un autre client partait le 14. Le devis disait « pas disponible ».
