@@ -7,7 +7,7 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 | validation critere R1,R3,R4| validation R2|
 | 2 | | |
 | 3 | | |
 
@@ -26,7 +26,12 @@ Classes/fichiers dans `src/` et leur role :
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1 | Arrivée le 30 février | Refuser la demande et n'afficher que le refus de date invalide. | POST `/devis` avec `arrivee=2027-02-30`, même avec d'autres erreurs. |
+| 2 | R1 | Arrivée la veille du jour simulé | Refuser une arrivée passée. | POST `/devis` avec `jour=2026-12-18` et `arrivee=2026-12-17`. |
+| 3 | R1 | Départ le même jour que l'arrivée | Refuser : le départ doit être strictement après l'arrivée. | POST `/devis` avec `arrivee=depart=2027-02-10`. |
+| 4 | R4 | Séjour de 30 nuits puis de 31 nuits | Accepter 30 nuits ; refuser 31 nuits. | POST `/devis` avec les dates du 10 février au 12 mars 2027, puis au 13 mars. |
+| 5 | R3 | 2 adultes et 4 ou 5 enfants dans un bungalow de capacité 4 | 4 enfants occupent 2 places et passent ; 5 enfants occupent 3 places et dépassent la capacité. | Tests de `DemandeValidator` avec capacité 4 et 4 puis 5 enfants. |
+| 6 | R4 | Aucun adulte, même avec un enfant | Refuser : au moins un adulte est requis. | POST `/devis` avec `adultes=0` et `enfants=1`. |
 
 ## Table de décision de l'annulation
 
