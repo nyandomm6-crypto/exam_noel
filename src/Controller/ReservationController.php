@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace Bungalows\Controller;
 
 use Bungalows\Base;
+use Bungalows\Annulation;
 use Bungalows\DemandeValidator;
 use Bungalows\Disponibilite;
 use Bungalows\Models\Reservation;
 use Bungalows\Tarification;
+use DomainException;
+use InvalidArgumentException;
 use PDO;
 
 class ReservationController
@@ -121,5 +124,27 @@ class ReservationController
         }
 
         \page($extra);
+    }
+
+    public function annuler(string $id): void
+    {
+        $idReservation = filter_var($id, FILTER_VALIDATE_INT);
+
+        try {
+            if ($idReservation === false || $idReservation <= 0) {
+                throw new InvalidArgumentException('Le numéro de réservation doit être positif.');
+            }
+
+            $resultat = Annulation::annuler($this->db, $idReservation, \jourDuFormulaire());
+            $texte = \sprintf(
+                'Réservation annulée. Pénalité : %s Ar ; remboursement : %s Ar ; reste dû : %s Ar.',
+                number_format($resultat['penalite'], 0, ',', ' '),
+                number_format($resultat['remboursement'], 0, ',', ' '),
+                number_format($resultat['resteDu'], 0, ',', ' ')
+            );
+            \page(['message' => ['type' => 'ok', 'texte' => $texte]]);
+        } catch (DomainException | InvalidArgumentException $erreur) {
+            \page(['message' => ['type' => 'erreur', 'texte' => $erreur->getMessage()]]);
+        }
     }
 }
