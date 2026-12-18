@@ -64,6 +64,10 @@ On utilise `<` (pas `<=`) parce que le jour du depart n'est pas une nuit. C'est 
 2. Parce que le jour du depart n'est pas une nuit. Le client qui part quitte le bungalow le matin, donc la chambre est libre pour un nouveau client qui arrive le meme jour.
 Exemple : Rakoto part du bungalow Ylang le 16 janvier au matin, Rasoa peut arriver le 16 janvier.
 
+3. Dans C, la remise de fidelite est applicable, mais R10 interdit de la cumuler avec la remise de longue duree : on applique seulement la plus avantageuse (la longue duree en cas d'egalite). Dans E, le sejour comprend une nuit de haute saison, donc R9 rend la remise de fidelite non applicable.
+
+4. La taxe est limitee aux 7 premieres nuits : 2 adultes x 7 nuits x 2 000 Ar = 28 000 Ar. Les enfants ne paient pas cette taxe.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
