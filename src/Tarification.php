@@ -157,4 +157,33 @@ final class Tarification
         return $date;
     }
 
+        private static function coefficientSaison(DateTimeImmutable $date): int
+    {
+        $mois = (int) $date->format('n');
+        $jour = (int) $date->format('j');
+
+        if (
+            ($mois === 7 && $jour >= 15)
+            || $mois === 8
+            || ($mois === 9 && $jour <= 15)
+            || ($mois === 12 && $jour >= 15)
+            || ($mois === 1 && $jour <= 5)
+        ) {
+            return 150;
+        }
+
+        if (
+            $mois === 5
+            || $mois === 6
+            || ($mois === 7 && $jour <= 14)
+            || ($mois === 9 && $jour >= 16)
+            || $mois === 10
+            || $mois === 11
+        ) {
+            return 120;
+        }
+
+        return 100;
+    }
+
 }
