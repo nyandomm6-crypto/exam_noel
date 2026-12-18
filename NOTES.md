@@ -51,7 +51,8 @@ Condition unique (2 comparaisons) :
 Si c'est vrai, les deux sejours ont au moins une nuit en commun, donc ca se chevauche.
 On utilise `<` (pas `<=`) parce que le jour du depart n'est pas une nuit. C'est pour ca que "depart le jour J / arrivee le jour J" ne se chevauche pas (exemple 10->14 et 14->16).
 
-2. 
+2. Parce que le jour du depart n'est pas une nuit. Le client qui part quitte le bungalow le matin, donc la chambre est libre pour un nouveau client qui arrive le meme jour.
+Exemple : Rakoto part du bungalow Ylang le 16 janvier au matin, Rasoa peut arriver le 16 janvier.
 
 ## Bogue le plus instructif
 
