@@ -37,8 +37,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 18 | 18/12 17h05 | 4 | Completion de NOTES.md (repartition, architecture, cas limites, table annulation, Q1-Q7, bogue) | `74f813f` | J'ai relu les 7 reponses et les 6 cas limites | Table d'annulation mise au meme endroit, Q5 devient un renvoi |
 | 19 | 18/12 17h15 | 4 | Captures d'ecran : devis, refus, reservation, annulation | `74f813f` | 4 pages appelees sur le serveur local, 4 PNG dans captures/ | Une seule serie de captures |
 | 20 | 18/12 17h25 | 4 | Verification finale (journaux, status, push, tags) | `74f813f` | Checklist 4.6 passee en revue | Journal IA de A encore au modele, je ne le modifie pas |
-| 21 | 18/12 17h30 | 4 | Verification des pushes et des tags |  | git status propre, origin/dev a jour, tags deja pousses | Navigation privee : depot public OK |
-| 22 | 18/12 17h35 | 4 | Fusion dev -> main et push |  | | |
+| 21 | 18/12 17h30 | 4 | Verification des pushes et des tags | `fee3002` | git status propre, origin/dev a jour, tags deja pousses | Navigation privee : depot public OK |
+| 22 | 18/12 17h35 | 4 | Fusion dev -> main et push | `fee3002` | main = dev apres fusion rapide | Le depot public affiche maintenant le travail livre |
 
 ## Relectures croisées
 
