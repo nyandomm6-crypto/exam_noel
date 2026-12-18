@@ -30,8 +30,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 11 | 18/12 14h53 | 2 | Branchement du devis complet dans POST /devis | `c52c826` | Cas A-H du TP : montants attendus affiches | Remises, net, taxe, total et acompte affiches avec le detail nuit par nuit |
 | 12 | 18/12 15h02 | 2 | Reponses aux questions 3 et 4 dans NOTES | `89d2b58` | Exemples C, E et F du TP | C : remises non cumulables ; E : fidelite non applicable ; F : taxe plafonnee a 7 nuits |
 | 13 | 18/12 16h05 | 3 | Verification R9 cote reservation (pas de correction) |  | J'ai teste en local : CONFIRMEE + depart <= jour compte (depart==jour aussi), annule/futur ne compte pas, email majuscules/espaces OK | Pas de modif, nbSejoursTermines() etait deja bon (deja utilise dans devis/reservation) |
-| 14 | 18/12 16h20 | 3 | Ecriture de concurrence.php (preuve concurrence) |  | Sans verrou : 2 reservations inserees. Avec BEGIN IMMEDIATE : la 2e est refusee (database is locked), il reste 1 seule | 2 connexions sur le meme data/bungalows.sqlite, j'ai nettoye les donnees de test |
-| 15 | 18/12 16h35 | 3 | Tests niveau 3 qui me concernent (3.5) |  | 2e resa du meme sejour refusee ; apres annulation je peux recreer la meme resa ; sejour annule/futur ne compte pas pour R9 | Tests faits en local avec un script PHP |
+| 14 | 18/12 16h20 | 3 | Ecriture de concurrence.php (preuve concurrence) | `6bea58f` | Sans verrou : 2 reservations inserees. Avec BEGIN IMMEDIATE : la 2e est refusee (database is locked), il reste 1 seule | 2 connexions sur le meme data/bungalows.sqlite, j'ai nettoye les donnees de test |
+| 15 | 18/12 16h35 | 3 | Tests niveau 3 qui me concernent (3.5) | `6bea58f` | 2e resa du meme sejour refusee ; apres annulation je peux recreer la meme resa ; sejour annule/futur ne compte pas pour R9 | Tests faits en local avec un script PHP |
+| 16 | 18/12 16h45 | 3 | Reponses Q6 et Q7 dans NOTES.md | `9ec6b65` | Pas de test code, juste reponses ecrites | DELETE = perte historique + infos argent ; BEGIN IMMEDIATE bloque la 2e connexion pendant la transaction |
+| 17 | 18/12 16h55 | 3 | Relecture croisee niveau 3 + mise a jour journal |  | J'ai relu Annulation.php et la route /annuler de A | Penalite/remboursement OK, cas refuses geres ; rien a corriger |
 
 ## Relectures croisées
 
@@ -41,7 +43,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|
 | 1 | `b0bcf18` | Dans DemandeValidator, si la date du jour est invalide il utilise `date('Y-m-d')`. C'est pas bien parce que la date du jour doit rester un parametre (sinon les tests peuvent etre faux). |  |
 | 2 | `7467a31` | R5-R7 suivent le TP (saisons, tarifs week-end, détail par nuit et durée minimale) ; aucun problème trouvé. | |
-| 3 | | | |
+| 3 | `529df35` | J'ai relu l'annulation de A (Annulation.php + route/controleur). Calcul penalite/remboursement clair, cas refuses geres (inconnue, deja annulee, terminee). | |
 
 ## Étiquettes de fin de niveau posées par moi
 
