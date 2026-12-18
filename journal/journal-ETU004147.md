@@ -32,6 +32,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3   | 18/12 14h20   | 2      | `Tarification::detailNuits` | 0ff8487 | du 4 au 7 février 2027 : 3 nuits, détail correct et sous-total de 612 000 Ar | |
 | 4   | 18/12 14h21   | 2      | `Tarification::dateNuit` | 500a1a8 | date réelle acceptée, 30 février refusé | |
 | 5   | 18/12 14h22   | 2      | `Tarification::coefficientSaison` | 3991ad1 | vérification des bornes de chaque saison (R5) | |
+| 6   | 18/12 14h38   | 2      | `Tarification::contientHauteSaison` (R9) | 7e775c5 | vrai avec la nuit du 15 juillet, faux avec celles du 14 juillet et du 6 janvier | |
+| 7   | 18/12 14h39   | 2      | `Tarification::erreurSejourMinimal` (R7) | 7467a31 | Noël : 4 nuits refusées, 5 acceptées ; haute saison : 2 refusées, 3 acceptées ; basse saison : 1 nuit acceptée | |
 
   
 
@@ -47,9 +49,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 |---|---|---|---|
 
-| 1 | | | |
+| 1 |277a6bf | egalitee date depart et date arrivee si on utilise <= |1107eb7 |
 
-| 2 | | | |
+| 2 |1107eb7 |R2 validee | |
 
 | 3 | | | |
 
