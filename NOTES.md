@@ -21,6 +21,11 @@ Classes/fichiers dans `src/` et leur role :
 - `src/Models/Reservation.php` (`Reservation`) : modele pour la table `reservation`.
 - `src/Controller/ReservationController.php` (`ReservationController`) : controleur des reservations (les routes appellent ses methodes).
 - `src/config/routes.php` : fichier ou on met les routes (charge par `public/index.php`).
+- `src/Disponibilite.php` (`Disponibilite`) : regarde si le bungalow est libre ou pas (R2). J'utilise une seule requete SQL qui compte les conflits.
+- `src/DemandeValidator.php` (`DemandeValidator`) : verifie la demande (dates, adultes, capacite, duree) et renvoie les erreurs.
+- `src/Tarification.php` (`Tarification`) : pour calculer le devis (niveau 2). On s'est mis d'accord avec A sur les methodes :
+  - A fait (R5-R7) : `prixNuit($prixBase, $nuit)`, `detailNuits($prixBase, $arrivee, $depart)` (ca donne `detail`, `nuits`, `nbNuits`, `sousTotal`), `contientHauteSaison($nuits)`, `erreurSejourMinimal($arrivee, $depart)`.
+  - moi (B) je fais (R8-R12) : `remiseLongueDuree($sousTotal, $nbNuits)`, `nbSejoursTermines($db, $email, $jour)`, `remiseFidelite($db, $email, $jour, $sousTotal, $contientHauteSaison)`, puis la taxe et l'acompte.
 
 ## Cas limites repérés (au moins 5)
 
