@@ -46,14 +46,19 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
   
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
-
 |---|---|---|---|
+| 0 |277a6bf | egalitee date depart et date arrivee si on utilise <= |1107eb7 |
+| 1 | b0bcf18 | Retour reçu de ETU004226 : si le jour simulé est invalide, `DemandeValidator` utilise `date('Y-m-d')`, ce qui peut fausser les tests ; conserver le jour comme paramètre. | |
+| 2 |1107eb7 |R2 validee |ef04df0 |
+| 3 |ef04df0 | Cas Ylang 16->18 (arrivee = jour de depart) accepte| |
+| 4 |058ec04 | Test rapide local : Ylang 16->18 accepte, demande valide OK| |
+| 5 |6d5f18b | | |
+| 6 |5fc02c2 | | |
+| 7 |80bcdcf/63eaad5 | | |
+| 8 |1caf6e7 | | |
+| 9 |26a74e3 | | |
+| 10 |8ec7dbb | | |
 
-| 1 |277a6bf | egalitee date depart et date arrivee si on utilise <= |1107eb7 |
-
-| 2 |1107eb7 |R2 validee | |
-
-| 3 | | | |
 
   
 
@@ -67,6 +72,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | 1 | `niveau-1` | b0bcf18|
 
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | 84dda51|
 
 | 3 | `niveau-3` | |
