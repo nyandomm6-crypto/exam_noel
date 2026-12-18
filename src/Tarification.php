@@ -119,7 +119,7 @@ final class Tarification
         return $adultes * 2000 * $nuitsTaxees;
     }
 
-     public static function prixNuit(int $prixBase, string $nuit): int
+    public static function prixNuit(int $prixBase, string $nuit): int
     {
         if ($prixBase < 0) {
             throw new InvalidArgumentException('Le prix de base ne peut pas être négatif.');
@@ -132,7 +132,8 @@ final class Tarification
 
         return intdiv(($prixBase * $coefficientSaison * $coefficientWeekEnd) + 5000, 10000);
     }
-     public static function detailNuits(int $prixBase, string $arrivee, string $depart): array
+
+    public static function detailNuits(int $prixBase, string $arrivee, string $depart): array
     {
         $dateArrivee = self::dateNuit($arrivee);
         $dateDepart = self::dateNuit($depart);
@@ -158,7 +159,7 @@ final class Tarification
         ];
     }
 
-        private static function dateNuit(string $nuit): DateTimeImmutable
+    private static function dateNuit(string $nuit): DateTimeImmutable
     {
         $date = Dates::lire($nuit);
         if ($date === null) {
@@ -168,7 +169,7 @@ final class Tarification
         return $date;
     }
 
-        private static function coefficientSaison(DateTimeImmutable $date): int
+    private static function coefficientSaison(DateTimeImmutable $date): int
     {
         $mois = (int) $date->format('n');
         $jour = (int) $date->format('j');
@@ -197,7 +198,7 @@ final class Tarification
         return 100;
     }
 
-        public static function contientHauteSaison(array $nuits): bool
+    public static function contientHauteSaison(array $nuits): bool
     {
         foreach ($nuits as $nuit) {
             if (!\is_string($nuit)) {
@@ -212,7 +213,7 @@ final class Tarification
         return false;
     }
 
-     public static function erreurSejourMinimal(string $arrivee, string $depart): ?string
+    public static function erreurSejourMinimal(string $arrivee, string $depart): ?string
     {
         $dateArrivee = self::dateNuit($arrivee);
         $dateDepart = self::dateNuit($depart);
@@ -243,5 +244,16 @@ final class Tarification
         }
 
         return null;
+    }
+
+    public static function calculerAcompte(int $net, string $arrivee, string $jour): int
+    {
+        if (Dates::ecartJours($jour, $arrivee) < 7) {
+            return $net;
+        }
+
+        $acompte = intdiv(($net * 30) + 99_999, 100_000) * 1000;
+
+        return min($acompte, $net);
     }
 }

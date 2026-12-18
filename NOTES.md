@@ -25,7 +25,7 @@ Classes/fichiers dans `src/` et leur role :
 - `src/DemandeValidator.php` (`DemandeValidator`) : verifie la demande (dates, adultes, capacite, duree) et renvoie les erreurs.
 - `src/Tarification.php` (`Tarification`) : pour calculer le devis (niveau 2). On s'est mis d'accord avec A sur les methodes :
   - A fait (R5-R7) : `prixNuit(int $prixBase, string $nuit): int`, `detailNuits(int $prixBase, string $arrivee, string $depart): array` (forme : `['detail' => [[date, prix], ...], 'nuits' => [date, ...], 'nbNuits' => int, 'sousTotal' => int]`), `contientHauteSaison(array $nuits): bool`, `erreurSejourMinimal(string $arrivee, string $depart): ?string`.
-  - moi (B) je fais (R8-R12) : `remiseLongueDuree($sousTotal, $nbNuits)`, `nbSejoursTermines($db, $email, $jour)`, `remiseFidelite($db, $email, $jour, $sousTotal, $contientHauteSaison)`, puis la taxe et l'acompte.
+  - moi (B) je fais (R8-R12) : `remiseLongueDuree($sousTotal, $nbNuits)`, `nbSejoursTermines($db, $email, $jour)`, `remiseFidelite($db, $email, $jour, $sousTotal, $contientHauteSaison)`, `taxeSejour(int $adultes, int $nbNuits): int` et `calculerAcompte(int $net, string $arrivee, string $jour): int`.
 
 ## Cas limites repérés (au moins 5)
 

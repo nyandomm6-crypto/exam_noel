@@ -25,7 +25,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 13h36 | 2 | Remise de longue duree (R8) | `5fc02c2` | Cas B (7 nuits 10%) et F (14 nuits 15%) OK | J'ai utilise intdiv pour arrondir en ariary, pas de float |
 | 7 | 18/12 13h49 | 2 | Notes architecture + remise fidelite (R9) | `80bcdcf` / `63eaad5` | faly=5 sejours, rakoto=2, inconnu=0 ; D donne 8% et D2 5% | Fidelite non applicable si une nuit est en haute saison (R9) |
 | 8 | 18/12 13h55 | 2 | Choix de la remise (R10) | `1caf6e7` | Cas C (egalite 10% -> longue duree), D (fidelite gagne), E (fidelite non applicable) | Non applicable (R9) ce n'est pas pareil que non cumulable (R10) |
-| 9 | 18/12 14h01 | 2 | Taxe de sejour (R11) |  | Cas A 12000, D 30000, F 28000 (14 nuits mais 7 taxe) | Les enfants ne paient pas, taxe sur 7 premieres nuits seulement |
+| 9 | 18/12 14h01 | 2 | Taxe de sejour (R11) | `26a74e3` | Cas A 12000, D 30000, F 28000 (14 nuits mais 7 taxe) | Les enfants ne paient pas, taxe sur 7 premieres nuits seulement |
+| 10 | 18/12 14h24 | 2 | Calcul de l'acompte (R12) | `8ec7dbb` | 8 jours : 1198800 -> 360000 ; 6 jours : net entier ; 7 jours : 360000 ; petit net plafonne | Calcul entier, date du jour passe en parametre |
 
 ## Relectures croisées
 
