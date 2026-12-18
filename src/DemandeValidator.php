@@ -15,7 +15,11 @@ final class DemandeValidator
             return ['Les dates doivent être de vraies dates au format AAAA-MM-JJ.'];
         }
 
-        $dateDuJour = Dates::lire($jour) ?? Dates::lire(date('Y-m-d'));
+        $dateDuJour = Dates::lire($jour);
+        if ($dateDuJour === null) {
+            return ['La date du jour doit être une vraie date au format AAAA-MM-JJ.'];
+        }
+
         $erreurs = [];
 
         if ($arrivee < $dateDuJour) {
