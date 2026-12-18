@@ -121,4 +121,30 @@ final class Tarification
 
         return intdiv(($prixBase * $coefficientSaison * $coefficientWeekEnd) + 5000, 10000);
     }
+     public static function detailNuits(int $prixBase, string $arrivee, string $depart): array
+    {
+        $dateArrivee = self::dateNuit($arrivee);
+        $dateDepart = self::dateNuit($depart);
+        if ($dateDepart <= $dateArrivee) {
+            throw new InvalidArgumentException('Le départ doit être après l’arrivée.');
+        }
+
+        $nuits = Dates::nuits($arrivee, $depart);
+        $detail = [];
+        $sousTotal = 0;
+
+        foreach ($nuits as $nuit) {
+            $prix = self::prixNuit($prixBase, $nuit);
+            $detail[] = [$nuit, $prix];
+            $sousTotal += $prix;
+        }
+
+        return [
+            'detail' => $detail,
+            'nuits' => $nuits,
+            'nbNuits' => \count($nuits),
+            'sousTotal' => $sousTotal,
+        ];
+    }
+
 }
