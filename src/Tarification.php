@@ -198,6 +198,54 @@ final class Tarification
         return 100;
     }
 
+    public static function contientHauteSaison(array $nuits): bool
+    {
+        foreach ($nuits as $nuit) {
+            if (!\is_string($nuit)) {
+                throw new InvalidArgumentException('Chaque nuit doit être une date au format AAAA-MM-JJ.');
+            }
+
+            if (self::coefficientSaison(self::dateNuit($nuit)) === 150) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static function erreurSejourMinimal(string $arrivee, string $depart): ?string
+    {
+        $dateArrivee = self::dateNuit($arrivee);
+        $dateDepart = self::dateNuit($depart);
+        if ($dateDepart <= $dateArrivee) {
+            throw new InvalidArgumentException('Le départ doit être après l’arrivée.');
+        }
+
+        $nuits = Dates::nuits($arrivee, $depart);
+        $sejourNoel = false;
+        foreach ($nuits as $nuit) {
+            $date = self::dateNuit($nuit);
+            $mois = (int) $date->format('n');
+            $jour = (int) $date->format('j');
+            if (($mois === 12 && $jour >= 24) || ($mois === 1 && $jour === 1)) {
+                $sejourNoel = true;
+                break;
+            }
+        }
+
+        if ($sejourNoel) {
+            return \count($nuits) < 5
+                ? 'Le séjour doit durer au moins 5 nuits entre le 24 décembre et le 1er janvier.'
+                : null;
+        }
+
+        if (self::contientHauteSaison($nuits) && \count($nuits) < 3) {
+            return 'Le séjour doit durer au moins 3 nuits en haute saison.';
+        }
+
+        return null;
+    }
+
     public static function calculerAcompte(int $net, string $arrivee, string $jour): int
     {
         if (Dates::ecartJours($jour, $arrivee) < 7) {
