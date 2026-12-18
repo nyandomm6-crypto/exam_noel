@@ -8,7 +8,7 @@
 | Niveau | Personne A | Personne B |
 |---|---|---|
 | 1 | validation critere R1,R3,R4| validation R2|
-| 2 | | |
+| 2 | Saisons, week-end et sejour minimal (R5 à R7) | Remises, taxe et acompte (R8 à R12) |
 | 3 | | |
 
 ## Architecture choisie
