@@ -89,4 +89,19 @@ final class Tarification
             'nbSejoursTermines' => $nb,
         ];
     }
+
+
+    public static function choisirRemise(array $longueDuree, array $fidelite): array
+    {
+        $pctLongue = (int) ($longueDuree['pourcentage'] ?? 0);
+        $pctFidelite = (int) ($fidelite['pourcentage'] ?? 0);
+
+        // si la fidelite est plus forte, on la prend
+        // sinon on garde la longue duree (meme en cas d'egalite)
+        if ($pctFidelite > $pctLongue) {
+            return $fidelite;
+        }
+
+        return $longueDuree;
+    }
 }
