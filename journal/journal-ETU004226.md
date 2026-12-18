@@ -34,9 +34,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 15 | 18/12 16h35 | 3 | Tests niveau 3 qui me concernent (3.5) | `6bea58f` | 2e resa du meme sejour refusee ; apres annulation je peux recreer la meme resa ; sejour annule/futur ne compte pas pour R9 | Tests faits en local avec un script PHP |
 | 16 | 18/12 16h45 | 3 | Reponses Q6 et Q7 dans NOTES.md | `9ec6b65` | Pas de test code, juste reponses ecrites | DELETE = perte historique + infos argent ; BEGIN IMMEDIATE bloque la 2e connexion pendant la transaction |
 | 17 | 18/12 16h55 | 3 | Relecture croisee niveau 3 + mise a jour journal | `2fac5ca` | J'ai relu Annulation.php et la route /annuler de A | Penalite/remboursement OK, cas refuses geres ; rien a corriger |
-| 18 | 18/12 17h05 | 4 | Completion de NOTES.md (repartition, architecture, cas limites, table annulation, Q1-Q7, bogue) |  | J'ai relu les 7 reponses et les 6 cas limites | Table d'annulation mise au meme endroit, Q5 devient un renvoi |
-| 19 | 18/12 17h15 | 4 | Captures d'ecran : devis, refus, reservation, annulation |  | 4 pages appelees sur le serveur local, 4 PNG dans captures/ | Une seule serie de captures |
-| 20 | 18/12 17h25 | 4 | Verification finale (journaux, status, push, tags) |  | Checklist 4.6 passee en revue | Journal IA de A encore au modele, je ne le modifie pas |
+| 18 | 18/12 17h05 | 4 | Completion de NOTES.md (repartition, architecture, cas limites, table annulation, Q1-Q7, bogue) | `74f813f` | J'ai relu les 7 reponses et les 6 cas limites | Table d'annulation mise au meme endroit, Q5 devient un renvoi |
+| 19 | 18/12 17h15 | 4 | Captures d'ecran : devis, refus, reservation, annulation | `74f813f` | 4 pages appelees sur le serveur local, 4 PNG dans captures/ | Une seule serie de captures |
+| 20 | 18/12 17h25 | 4 | Verification finale (journaux, status, push, tags) | `74f813f` | Checklist 4.6 passee en revue | Journal IA de A encore au modele, je ne le modifie pas |
+| 21 | 18/12 17h30 | 4 | Verification des pushes et des tags |  | git status propre, origin/dev a jour, tags deja pousses | Navigation privee : depot public OK |
+| 22 | 18/12 17h35 | 4 | Fusion dev -> main et push |  | | |
 
 ## Relectures croisées
 
