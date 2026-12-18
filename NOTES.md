@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** RAPANOELA Ny Antema Zo Mitia(A) et  Raherinjato ny Ando Linah ANDRIAMAROSOA
-(B)
+**Binôme :** RAPANOELA Ny Antema Zo Mitia(B) et  Raherinjato ny Ando Linah ANDRIAMAROSOA
+(A)
 **Groupe / classe :** B et A / S5-P18
 ## Répartition du travail
 

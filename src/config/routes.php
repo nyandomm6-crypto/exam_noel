@@ -1,0 +1,8 @@
+<?php
+
+declare(strict_types=1);
+
+use Bungalows\Controller\ReservationController;
+
+
+Flight::route('GET /devis', [ReservationController::class, 'index']);
