@@ -104,4 +104,15 @@ final class Tarification
 
         return $longueDuree;
     }
+
+
+    public static function taxeSejour(int $adultes, int $nbNuits): int
+    {
+        $nuitsTaxees = $nbNuits;
+        if ($nuitsTaxees > 7) {
+            $nuitsTaxees = 7;
+        }
+
+        return $adultes * 2000 * $nuitsTaxees;
+    }
 }
