@@ -68,6 +68,30 @@ Exemple : Rakoto part du bungalow Ylang le 16 janvier au matin, Rasoa peut arriv
 
 4. La taxe est limitee aux 7 premieres nuits : 2 adultes x 7 nuits x 2 000 Ar = 28 000 Ar. Les enfants ne paient pas cette taxe.
 
+5. ## Table de décision de l'annulation
+
+| Jours avant l'arrivée | Hors haute saison | Haute saison |
+|---|---:|---:|
+| >= 14 jours / >= 28 jours | 0 % | 0 % |
+| 7 a 13 jours / 14 a 27 jours | 30 % | 30 % |
+| 2 a 6 jours / 4 a 13 jours | 70 % | 70 % |
+| sinon (< 2 jours / < 4 jours) | 100 % | 100 % |
+
+6. Si on supprime la ligne avec DELETE, on perd des infos importantes.
+On perd l'historique de la reservation (on ne voit plus qu'elle a existe).
+On perd aussi les infos d'argent : net, taxe, montant verse, penalite, remboursement, date d'annulation.
+Du coup on ne peut plus prouver ce qui s'est passe.
+
+7. Sequence qui peut donner une double reservation (sans verrou) :
+- connexion A verifie la dispo -> libre
+- connexion B verifie la dispo -> libre aussi (A n'a pas encore insere)
+- connexion A insere la reservation
+- connexion B insere aussi -> double reservation
+
+Avec `BEGIN IMMEDIATE`, la connexion A prend le verrou ecriture au debut.
+La connexion B doit attendre (ou echoue si base locked) tant que A n'a pas fait COMMIT ou ROLLBACK.
+Quand A a COMMIT, B voit la reservation deja inseree, donc la dispo n'est plus libre et B refuse.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
