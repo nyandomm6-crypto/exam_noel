@@ -24,7 +24,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 13h01 | 1 | Tests des cas R2 sur le formulaire | `6d5f18b` | Les 7 cas R2 du TP testes en local (date simulee 2026-12-18), tous bons | Les cas R1/R3/R4 c'est la part de A, on doit verifier ensemble |
 | 6 | 18/12 13h36 | 2 | Remise de longue duree (R8) | `5fc02c2` | Cas B (7 nuits 10%) et F (14 nuits 15%) OK | J'ai utilise intdiv pour arrondir en ariary, pas de float |
 | 7 | 18/12 13h49 | 2 | Notes architecture + remise fidelite (R9) | `80bcdcf` / `63eaad5` | faly=5 sejours, rakoto=2, inconnu=0 ; D donne 8% et D2 5% | Fidelite non applicable si une nuit est en haute saison (R9) |
-| 8 | 18/12 13h55 | 2 | Choix de la remise (R10) |  | Cas C (egalite 10% -> longue duree), D (fidelite gagne), E (fidelite non applicable) | Non applicable (R9) ce n'est pas pareil que non cumulable (R10) |
+| 8 | 18/12 13h55 | 2 | Choix de la remise (R10) | `1caf6e7` | Cas C (egalite 10% -> longue duree), D (fidelite gagne), E (fidelite non applicable) | Non applicable (R9) ce n'est pas pareil que non cumulable (R10) |
+| 9 | 18/12 14h01 | 2 | Taxe de sejour (R11) |  | Cas A 12000, D 30000, F 28000 (14 nuits mais 7 taxe) | Les enfants ne paient pas, taxe sur 7 premieres nuits seulement |
 
 ## Relectures croisées
 
