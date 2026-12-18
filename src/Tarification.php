@@ -118,4 +118,82 @@ final class Tarification
 
         return $adultes * 2000 * $nuitsTaxees;
     }
+
+     public static function prixNuit(int $prixBase, string $nuit): int
+    {
+        if ($prixBase < 0) {
+            throw new InvalidArgumentException('Le prix de base ne peut pas être négatif.');
+        }
+
+        $date = self::dateNuit($nuit);
+        $coefficientSaison = self::coefficientSaison($date);
+        $jourSemaine = (int) $date->format('N');
+        $coefficientWeekEnd = $jourSemaine === 5 || $jourSemaine === 6 ? 120 : 100;
+
+        return intdiv(($prixBase * $coefficientSaison * $coefficientWeekEnd) + 5000, 10000);
+    }
+     public static function detailNuits(int $prixBase, string $arrivee, string $depart): array
+    {
+        $dateArrivee = self::dateNuit($arrivee);
+        $dateDepart = self::dateNuit($depart);
+        if ($dateDepart <= $dateArrivee) {
+            throw new InvalidArgumentException('Le départ doit être après l’arrivée.');
+        }
+
+        $nuits = Dates::nuits($arrivee, $depart);
+        $detail = [];
+        $sousTotal = 0;
+
+        foreach ($nuits as $nuit) {
+            $prix = self::prixNuit($prixBase, $nuit);
+            $detail[] = [$nuit, $prix];
+            $sousTotal += $prix;
+        }
+
+        return [
+            'detail' => $detail,
+            'nuits' => $nuits,
+            'nbNuits' => \count($nuits),
+            'sousTotal' => $sousTotal,
+        ];
+    }
+
+        private static function dateNuit(string $nuit): DateTimeImmutable
+    {
+        $date = Dates::lire($nuit);
+        if ($date === null) {
+            throw new InvalidArgumentException('La date doit être une vraie date au format AAAA-MM-JJ.');
+        }
+
+        return $date;
+    }
+
+        private static function coefficientSaison(DateTimeImmutable $date): int
+    {
+        $mois = (int) $date->format('n');
+        $jour = (int) $date->format('j');
+
+        if (
+            ($mois === 7 && $jour >= 15)
+            || $mois === 8
+            || ($mois === 9 && $jour <= 15)
+            || ($mois === 12 && $jour >= 15)
+            || ($mois === 1 && $jour <= 5)
+        ) {
+            return 150;
+        }
+
+        if (
+            $mois === 5
+            || $mois === 6
+            || ($mois === 7 && $jour <= 14)
+            || ($mois === 9 && $jour >= 16)
+            || $mois === 10
+            || $mois === 11
+        ) {
+            return 120;
+        }
+
+        return 100;
+    }
 }
